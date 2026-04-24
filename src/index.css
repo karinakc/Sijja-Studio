@@ -1,0 +1,255 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   Sijja Makeup Studio — Design System
+   Elegant editorial: warm ivory base, mocha ink, rose-gold accent
+   All colors HSL.
+   ============================================================ */
+
+@layer base {
+  :root {
+    --background: 36 33% 96%;          /* warm ivory */
+    --foreground: 25 22% 14%;          /* deep mocha ink */
+
+    --card: 36 40% 98%;
+    --card-foreground: 25 22% 14%;
+
+    --popover: 36 40% 98%;
+    --popover-foreground: 25 22% 14%;
+
+    /* Rose-gold / champagne */
+    --primary: 18 38% 52%;             /* warm rose-bronze */
+    --primary-foreground: 36 40% 98%;
+    --primary-glow: 24 55% 68%;
+
+    --secondary: 30 25% 90%;
+    --secondary-foreground: 25 22% 14%;
+
+    --muted: 32 18% 88%;
+    --muted-foreground: 25 12% 38%;
+
+    --accent: 14 45% 42%;              /* deep terracotta */
+    --accent-foreground: 36 40% 98%;
+
+    --destructive: 0 65% 45%;
+    --destructive-foreground: 36 40% 98%;
+
+    --border: 28 20% 82%;
+    --input: 28 20% 82%;
+    --ring: 18 38% 52%;
+
+    --radius: 0.25rem;
+
+    /* Editorial tokens */
+    --ink: 25 28% 10%;
+    --ivory: 36 40% 97%;
+    --champagne: 35 40% 78%;
+    --rose-gold: 18 45% 60%;
+    --gold: 38 55% 52%;
+
+    --gradient-hero: linear-gradient(135deg, hsl(25 28% 10%) 0%, hsl(18 25% 22%) 60%, hsl(18 38% 35%) 100%);
+    --gradient-gold: linear-gradient(135deg, hsl(38 55% 52%), hsl(24 55% 68%));
+    --gradient-fade: linear-gradient(180deg, transparent, hsl(25 28% 10% / 0.85));
+
+    --shadow-elegant: 0 30px 60px -30px hsl(25 28% 10% / 0.35);
+    --shadow-soft: 0 10px 40px -15px hsl(25 28% 10% / 0.18);
+
+    --transition-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+
+    --sidebar-background: 36 33% 96%;
+    --sidebar-foreground: 25 22% 14%;
+    --sidebar-primary: 18 38% 52%;
+    --sidebar-primary-foreground: 36 40% 98%;
+    --sidebar-accent: 30 25% 90%;
+    --sidebar-accent-foreground: 25 22% 14%;
+    --sidebar-border: 28 20% 82%;
+    --sidebar-ring: 18 38% 52%;
+  }
+
+  .dark {
+    --background: 25 28% 8%;
+    --foreground: 36 30% 92%;
+    --card: 25 25% 11%;
+    --card-foreground: 36 30% 92%;
+    --popover: 25 25% 11%;
+    --popover-foreground: 36 30% 92%;
+    --primary: 24 55% 68%;
+    --primary-foreground: 25 28% 8%;
+    --secondary: 25 20% 18%;
+    --secondary-foreground: 36 30% 92%;
+    --muted: 25 18% 16%;
+    --muted-foreground: 32 15% 65%;
+    --accent: 18 45% 55%;
+    --accent-foreground: 25 28% 8%;
+    --destructive: 0 60% 45%;
+    --destructive-foreground: 36 30% 92%;
+    --border: 25 18% 20%;
+    --input: 25 18% 20%;
+    --ring: 24 55% 68%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    letter-spacing: 0.005em;
+  }
+
+  h1, h2, h3, h4, h5, .serif {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  ::selection { background: hsl(var(--primary) / 0.25); color: hsl(var(--ink)); }
+}
+
+@layer utilities {
+  .font-serif { font-family: 'Cormorant Garamond', serif; }
+  .font-sans  { font-family: 'Inter', sans-serif; }
+
+  .text-balance { text-wrap: balance; }
+
+  .eyebrow {
+    @apply text-xs uppercase tracking-[0.35em] text-muted-foreground font-medium;
+  }
+
+  .gold-line {
+    background: var(--gradient-gold);
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 1s var(--transition-smooth), transform 1s var(--transition-smooth);
+    will-change: opacity, transform;
+  }
+  .reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+  .reveal-scale {
+    opacity: 0;
+    transform: translateY(34px) scale(0.96);
+    filter: blur(10px);
+    transition:
+      opacity 1s var(--transition-smooth),
+      transform 1s var(--transition-smooth),
+      filter 1s var(--transition-smooth);
+    will-change: opacity, transform, filter;
+  }
+  .reveal-scale.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+
+  .reveal-delay-1 { transition-delay: 120ms; }
+  .reveal-delay-2 { transition-delay: 240ms; }
+  .reveal-delay-3 { transition-delay: 360ms; }
+  .reveal-delay-4 { transition-delay: 480ms; }
+  .reveal-delay-5 { transition-delay: 600ms; }
+  .reveal-delay-6 { transition-delay: 720ms; }
+  .reveal-delay-7 { transition-delay: 840ms; }
+  .reveal-delay-8 { transition-delay: 960ms; }
+
+  /* Slide animations for course cards */
+  .slide-left {
+    opacity: 0;
+    transform: translateX(-60px);
+    transition: opacity 1s var(--transition-smooth), transform 1s var(--transition-smooth);
+  }
+  .slide-left.is-visible { opacity: 1; transform: translateX(0); }
+
+  .slide-right {
+    opacity: 0;
+    transform: translateX(60px);
+    transition: opacity 1s var(--transition-smooth), transform 1s var(--transition-smooth);
+  }
+  .slide-right.is-visible { opacity: 1; transform: translateX(0); }
+
+  .slide-left-delay-1 { transition-delay: 120ms; }
+  .slide-left-delay-2 { transition-delay: 240ms; }
+  .slide-left-delay-3 { transition-delay: 360ms; }
+  .slide-left-delay-4 { transition-delay: 480ms; }
+  .slide-left-delay-5 { transition-delay: 600ms; }
+  .slide-left-delay-6 { transition-delay: 720ms; }
+
+  .slide-right-delay-1 { transition-delay: 120ms; }
+  .slide-right-delay-2 { transition-delay: 240ms; }
+  .slide-right-delay-3 { transition-delay: 360ms; }
+  .slide-right-delay-4 { transition-delay: 480ms; }
+  .slide-right-delay-5 { transition-delay: 600ms; }
+  .slide-right-delay-6 { transition-delay: 720ms; }
+
+  .hover-lift {
+    transition: transform 0.6s var(--transition-smooth), box-shadow 0.6s var(--transition-smooth);
+  }
+  .hover-lift:hover { transform: translateY(-6px); box-shadow: var(--shadow-elegant); }
+
+  .img-zoom { overflow: hidden; }
+  .img-zoom img {
+    transition: transform 1.4s var(--transition-smooth);
+  }
+  .img-zoom:hover img { transform: scale(1.06); }
+
+  .shimmer-sweep {
+    position: relative;
+    overflow: hidden;
+  }
+  .shimmer-sweep::after {
+    content: "";
+    position: absolute;
+    inset: -20%;
+    background: linear-gradient(
+      120deg,
+      transparent 38%,
+      hsl(var(--primary-glow) / 0.18) 50%,
+      transparent 62%
+    );
+    transform: translateX(-130%) skewX(-18deg);
+    transition: transform 900ms var(--transition-smooth);
+    pointer-events: none;
+  }
+  .shimmer-sweep:hover::after {
+    transform: translateX(130%) skewX(-18deg);
+  }
+
+  .marquee {
+    animation: marquee 40s linear infinite;
+  }
+
+  .nav-link {
+    @apply relative text-sm tracking-[0.18em] uppercase font-medium transition-colors;
+    color: currentColor;
+  }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0; bottom: -6px;
+    width: 100%; height: 1px;
+    background: hsl(var(--primary));
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.5s var(--transition-smooth);
+  }
+  .nav-link:hover::after { transform: scaleX(1); transform-origin: left; }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+@keyframes float-soft {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}

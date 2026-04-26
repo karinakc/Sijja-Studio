@@ -39,14 +39,12 @@ export const Testimonials = () => {
               key={r.name}
               className={`${
                 i % 2 === 0 ? "slide-left slide-left-delay-2" : "slide-right slide-right-delay-2"
-              } ${
-                i === 0
-                  ? "bg-card border-l-[8px] border-l-primary border-t border-t-border/50"
-                  : i === 1
-                    ? "bg-card border-r-[8px] border-r-accent border-b border-b-border/50"
-                    : "bg-card border-t-[8px] border-t-gold border-l border-l-border/50"
-              } p-8 lg:p-10 border border-border/40 hover-lift shadow-soft reveal reveal-delay-${i + 1}`}
+              } group relative overflow-hidden bg-card p-8 lg:p-10 shadow-soft reveal reveal-delay-${i + 1} transition-transform duration-500 hover:-translate-y-1`}
             >
+              <span
+                className="pointer-events-none absolute left-0 top-0 h-[2px] w-full origin-left scale-x-0 bg-gradient-to-r from-primary/85 via-gold/75 to-accent/75 transition-transform duration-700 ease-out group-hover:scale-x-100"
+                aria-hidden="true"
+              />
               <div className="flex items-center justify-between gap-4 mb-4">
                 <div className="font-serif text-5xl text-primary leading-none">"</div>
                 <div className="flex items-center gap-1.5" aria-label="Five star rating">
@@ -61,7 +59,7 @@ export const Testimonials = () => {
               <blockquote className="font-serif text-xl lg:text-[1.4rem] text-ink leading-snug italic mb-8 text-balance">
                 {r.quote}
               </blockquote>
-              <figcaption className="pt-6 border-t border-border/60">
+              <figcaption className="pt-6">
                 <div className="text-sm font-medium text-ink">{r.name}</div>
                 <div className="eyebrow text-[10px] mt-1">{r.role}</div>
               </figcaption>

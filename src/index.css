@@ -242,6 +242,29 @@
     transition: transform 0.5s var(--transition-smooth);
   }
   .nav-link:hover::after { transform: scaleX(1); transform-origin: left; }
+
+  .hero-reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    animation: hero-rise 900ms var(--transition-smooth) forwards;
+  }
+
+  .hero-sheen::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      110deg,
+      transparent 31%,
+      hsl(var(--primary-foreground) / 0.22) 44%,
+      hsl(var(--primary-glow) / 0.42) 51%,
+      hsl(var(--primary-foreground) / 0.2) 58%,
+      transparent 69%
+    );
+    transform: translateX(-130%) skewX(-14deg);
+    animation: hero-sheen 3.9s ease-in-out infinite;
+    pointer-events: none;
+  }
 }
 
 @keyframes marquee {
@@ -252,4 +275,40 @@
 @keyframes float-soft {
   0%, 100% { transform: translateY(0); }
   50%      { transform: translateY(-8px); }
+}
+
+@keyframes hero-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-sheen {
+  0%,
+  25% {
+    transform: translateX(-130%) skewX(-14deg);
+    opacity: 0;
+  }
+  45% {
+    opacity: 1;
+  }
+  65%,
+  100% {
+    transform: translateX(130%) skewX(-14deg);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-reveal,
+  .hero-sheen::before {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }

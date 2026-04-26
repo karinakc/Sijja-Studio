@@ -9,6 +9,7 @@ import { Testimonials } from "@/components/sijja/Testimonials";
 import { Contact } from "@/components/sijja/Contact";
 import { LocationMap } from "@/components/sijja/LocationMap";
 import { Footer } from "@/components/sijja/Footer";
+import { ScrollToTop } from "@/components/sijja/ScrollToTop";
 import { useEffect } from "react";
 
 const Index = () => {
@@ -35,14 +36,16 @@ const Index = () => {
     <main className="min-h-screen bg-background text-foreground">
       <Navbar />
       <Hero />
+         <About />
       <Services />
-      <About />
+   
       <Courses />
       <Gallery />
       <Testimonials />
       <Contact />
       <LocationMap />
       <Footer />
+      <ScrollToTop />
     </main>
   );
 };

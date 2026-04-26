@@ -20,7 +20,7 @@ export const Navbar = () => {
   const ctaClass = scrolled
     ? "inline-flex items-center gap-2 text-sm text-foreground/80 hover:text-primary transition-colors"
     : "inline-flex items-center gap-2 text-sm text-white/90 hover:text-white transition-colors";
-  const menuLineClass = scrolled ? "bg-foreground" : "bg-white";
+  const menuLineClass = scrolled ? "bg-foreground" : "bg-ivory";
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -64,12 +64,18 @@ export const Navbar = () => {
 
         <button
           aria-label="Menu"
+          aria-expanded={open}
           onClick={() => setOpen((o) => !o)}
-          className="lg:hidden flex flex-col gap-1.5 p-2"
+          className={`lg:hidden inline-flex h-11 w-11 items-center justify-center rounded-full border transition-colors duration-300 ${
+            scrolled
+              ? "border-border/80 bg-background/80"
+              : "border-white/30 bg-black/25 backdrop-blur-sm"
+          }`}
         >
-          <span className={`block h-px w-6 ${menuLineClass} transition-transform ${open ? "translate-y-2 rotate-45" : ""}`} />
-          <span className={`block h-px w-6 ${menuLineClass} transition-opacity ${open ? "opacity-0" : ""}`} />
-          <span className={`block h-px w-6 ${menuLineClass} transition-transform ${open ? "-translate-y-2 -rotate-45" : ""}`} />
+          <span className="sr-only">Toggle menu</span>
+          <span className={`absolute block h-[2px] w-5 ${menuLineClass} transition-transform duration-300 ${open ? "translate-y-0 rotate-45" : "-translate-y-[6px]"}`} />
+          <span className={`absolute block h-[2px] w-5 ${menuLineClass} transition-opacity duration-300 ${open ? "opacity-0" : "opacity-100"}`} />
+          <span className={`absolute block h-[2px] w-5 ${menuLineClass} transition-transform duration-300 ${open ? "translate-y-0 -rotate-45" : "translate-y-[6px]"}`} />
         </button>
       </div>
 
